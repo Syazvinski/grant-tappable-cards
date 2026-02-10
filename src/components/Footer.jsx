@@ -2,29 +2,24 @@ const SHOP_URL = 'https://grant-howards-custom-virtual-business-cards.square.sit
 
 export default function Footer() {
   return (
-    <footer className="bg-warm-900 border-t border-warm-800">
-      <div className="max-w-7xl mx-auto px-6 py-12">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-          {/* Logo */}
-          <div className="flex items-center gap-3">
-            <div className="w-7 h-4 rounded-[2px] bg-gradient-to-br from-gold-400 to-gold-600" />
-            <span className="font-display text-base font-semibold text-warm-200 tracking-wide">
-              Tappable Cards
-            </span>
-          </div>
-
-          {/* Links */}
-          <div className="flex items-center gap-8 text-warm-500 text-sm">
-            <a href="#products" className="hover:text-gold-400 transition-colors">Products</a>
-            <a href="#how-it-works" className="hover:text-gold-400 transition-colors">How It Works</a>
-            <a href={SHOP_URL} target="_blank" rel="noopener noreferrer" className="hover:text-gold-400 transition-colors">Shop</a>
-          </div>
-
-          {/* Copyright */}
-          <p className="text-warm-600 text-xs">
-            &copy; {new Date().getFullYear()} Tappable Cards
-          </p>
+    <footer className="bg-warm-900 border-t border-warm-800/50">
+      <div className="max-w-5xl mx-auto px-5 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        {/* Logo */}
+        <div className="flex items-center gap-2">
+          <div className="w-5 h-3 rounded-[2px] bg-gradient-to-br from-gold-400 to-gold-600" />
+          <span className="font-display text-sm font-semibold text-warm-400">Tappable Cards</span>
         </div>
+
+        {/* Links */}
+        <div className="flex items-center gap-6 text-warm-600 text-xs">
+          <a href="#cards" className="hover:text-warm-300 transition-colors">Cards</a>
+          <a href="#how" className="hover:text-warm-300 transition-colors">How It Works</a>
+          <a href={SHOP_URL} target="_blank" rel="noopener noreferrer" className="hover:text-warm-300 transition-colors">Shop</a>
+        </div>
+
+        <p className="text-warm-700 text-[11px]">
+          &copy; {new Date().getFullYear()} Tappable Cards
+        </p>
       </div>
     </footer>
   )

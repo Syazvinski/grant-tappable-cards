@@ -1,19 +1,17 @@
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
-import Products from './components/Products'
+import Cards from './components/Cards'
 import HowItWorks from './components/HowItWorks'
-import Materials from './components/Materials'
 import CTA from './components/CTA'
 import Footer from './components/Footer'
 
 function App() {
   return (
-    <div className="bg-warm-50 text-warm-900 min-h-screen overflow-x-hidden">
+    <div className="bg-warm-900 text-warm-50 min-h-screen overflow-x-hidden">
       <Navbar />
       <Hero />
-      <Products />
+      <Cards />
       <HowItWorks />
-      <Materials />
       <CTA />
       <Footer />
     </div>

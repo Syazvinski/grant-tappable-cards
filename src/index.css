@@ -38,83 +38,183 @@
   
   body {
     font-family: var(--font-sans);
-    background-color: var(--color-warm-50);
-    color: var(--color-warm-900);
+    background-color: var(--color-warm-900);
+    color: var(--color-warm-50);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
   
   ::selection {
-    background-color: var(--color-gold-400);
+    background-color: var(--color-gold-500);
     color: white;
   }
 }
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 4px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--color-warm-100);
+  background: var(--color-warm-900);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--color-warm-400);
-  border-radius: 3px;
+  background: var(--color-warm-700);
+  border-radius: 2px;
 }
 
-/* Card shine effect */
+/* ========================================
+   CARD SHINE — sweeping light across card
+   ======================================== */
 .card-shine {
   background: linear-gradient(
     105deg,
     transparent 40%,
-    rgba(255, 255, 255, 0.3) 45%,
-    rgba(255, 255, 255, 0.1) 50%,
+    rgba(255, 255, 255, 0.25) 45%,
+    rgba(255, 255, 255, 0.08) 50%,
     transparent 55%
   );
-  background-size: 200% 100%;
-  animation: shine 3s ease-in-out infinite;
+  background-size: 250% 100%;
+  animation: shine 4s ease-in-out infinite;
 }
 
 @keyframes shine {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+  0% { background-position: 250% 0; }
+  100% { background-position: -250% 0; }
 }
 
-/* Floating animation */
-@keyframes float {
-  0%, 100% { transform: translateY(0px) rotateY(0deg); }
-  50% { transform: translateY(-20px) rotateY(5deg); }
+/* ========================================
+   TAP RIPPLE — expanding ring from tap point
+   ======================================== */
+@keyframes tap-ripple {
+  0% {
+    transform: scale(0);
+    opacity: 0.6;
+  }
+  70% {
+    opacity: 0.15;
+  }
+  100% {
+    transform: scale(3);
+    opacity: 0;
+  }
 }
 
-.animate-float {
-  animation: float 6s ease-in-out infinite;
+.tap-ripple {
+  animation: tap-ripple 1.8s ease-out infinite;
 }
 
-/* Grain texture overlay */
-.grain::after {
+.tap-ripple-delayed {
+  animation: tap-ripple 1.8s ease-out infinite;
+  animation-delay: 0.6s;
+}
+
+/* ========================================
+   NFC WAVES — animated signal arcs
+   ======================================== */
+@keyframes nfc-wave {
+  0% { opacity: 0; transform: scale(0.8); }
+  50% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.3); }
+}
+
+.nfc-wave-1 {
+  animation: nfc-wave 2s ease-in-out infinite;
+}
+.nfc-wave-2 {
+  animation: nfc-wave 2s ease-in-out infinite;
+  animation-delay: 0.4s;
+}
+.nfc-wave-3 {
+  animation: nfc-wave 2s ease-in-out infinite;
+  animation-delay: 0.8s;
+}
+
+/* ========================================
+   BRUSHED METAL TEXTURE — CSS-only
+   ======================================== */
+.brushed-metal {
+  background: 
+    linear-gradient(135deg, #c8c8c8 0%, #e8e8e8 25%, #b8b8b8 50%, #d8d8d8 75%, #c0c0c0 100%);
+  position: relative;
+}
+
+.brushed-metal::after {
   content: '';
   position: absolute;
   inset: 0;
-  opacity: 0.03;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-  pointer-events: none;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 1px,
+    rgba(255,255,255,0.03) 1px,
+    rgba(255,255,255,0.03) 2px
+  );
 }
 
-/* NFC pulse rings */
-@keyframes pulse-ring {
-  0% { transform: scale(0.5); opacity: 0.8; }
-  100% { transform: scale(2); opacity: 0; }
+/* ========================================
+   WOOD GRAIN TEXTURE — CSS-only
+   ======================================== */
+.wood-dark {
+  background: 
+    linear-gradient(170deg, #3d2b1f 0%, #5c3d2e 30%, #4a2f20 60%, #5c3d2e 80%, #3d2b1f 100%);
+  position: relative;
 }
 
-.nfc-pulse::before,
-.nfc-pulse::after {
+.wood-dark::after {
   content: '';
   position: absolute;
-  border-radius: 50%;
-  border: 2px solid var(--color-gold-400);
-  animation: pulse-ring 2s ease-out infinite;
+  inset: 0;
+  background: repeating-linear-gradient(
+    175deg,
+    transparent,
+    transparent 3px,
+    rgba(0,0,0,0.08) 3px,
+    rgba(0,0,0,0.08) 4px
+  );
 }
 
-.nfc-pulse::after {
-  animation-delay: 0.5s;
+.wood-light {
+  background: 
+    linear-gradient(170deg, #d4b896 0%, #c4a476 30%, #dcc4a0 60%, #c4a476 80%, #d4b896 100%);
+  position: relative;
+}
+
+.wood-light::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    175deg,
+    transparent,
+    transparent 3px,
+    rgba(0,0,0,0.04) 3px,
+    rgba(0,0,0,0.04) 4px
+  );
+}
+
+/* ========================================
+   GRADIENT TEXT utility
+   ======================================== */
+.text-gradient {
+  background: linear-gradient(135deg, var(--color-gold-400), var(--color-gold-600));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ========================================
+   PHONE MOCKUP glow
+   ======================================== */
+.phone-glow {
+  box-shadow: 
+    0 0 60px rgba(212, 168, 83, 0.15),
+    0 0 120px rgba(212, 168, 83, 0.05);
+}
+
+/* ========================================
+   SMOOTH SECTION TRANSITIONS
+   ======================================== */
+.section-fade {
+  mask-image: linear-gradient(to bottom, transparent, black 5%, black 95%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 5%, black 95%, transparent);
 }
