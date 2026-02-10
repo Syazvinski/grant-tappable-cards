@@ -1,159 +1,175 @@
-import { useEffect, useRef } from 'react'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
-gsap.registerPlugin(ScrollTrigger)
+import { motion } from 'framer-motion'
 
 const SHOP_URL = 'https://grant-howards-custom-virtual-business-cards.square.site/s/shop'
 const IMAGE_HOST = 'https://4e4e09319eee794e41c9.cdn6.editmysite.com'
 const HERO_IMG = `${IMAGE_HOST}/uploads/b/4e4e09319eee794e41c9f715f86657e25ca7ecae400c40b989ebd204b067f770/ChatGPT%20Image%20Feb%209%2C%202026%2C%2009_54_00%20PM_1770695766.png`
 
 export default function Hero() {
-  const sectionRef = useRef(null)
-  const tagRef = useRef(null)
-  const h1Ref = useRef(null)
-  const subRef = useRef(null)
-  const ctaRef = useRef(null)
-  const cardRef = useRef(null)
-  const proofRef = useRef(null)
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Entrance timeline
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
-      tl.from(tagRef.current, { y: 30, opacity: 0, duration: 0.7 }, 0.1)
-        .from(h1Ref.current, { y: 40, opacity: 0, duration: 0.9 }, 0.25)
-        .from(subRef.current, { y: 30, opacity: 0, duration: 0.7 }, 0.5)
-        .from(ctaRef.current, { y: 25, opacity: 0, duration: 0.6 }, 0.65)
-        .from(cardRef.current, { y: 100, opacity: 0, scale: 0.85, duration: 1.2, ease: 'power4.out' }, 0.5)
-        .from(proofRef.current, { opacity: 0, duration: 0.8 }, 1.2)
-
-      // Parallax on scroll
-      gsap.to(cardRef.current, {
-        y: 80,
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 1,
-        },
-      })
-      gsap.to(h1Ref.current, {
-        y: 40,
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 1,
-        },
-      })
-    }, sectionRef)
-
-    return () => ctx.revert()
-  }, [])
-
   return (
-    <section ref={sectionRef} className="relative min-h-[100svh] flex items-center justify-center overflow-hidden bg-warm-900">
-      {/* Ambient glow */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[600px] bg-gold-500/[0.06] rounded-full blur-[140px]" />
-
-      {/* Dot grid */}
-      <div className="absolute inset-0 opacity-[0.015]" style={{
-        backgroundImage: 'radial-gradient(var(--color-warm-400) 1px, transparent 1px)',
-        backgroundSize: '32px 32px'
+    <section className="relative min-h-screen flex items-center overflow-hidden bg-warm-50">
+      {/* Subtle background gradient */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--color-warm-200)_0%,_transparent_50%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_var(--color-warm-100)_0%,_transparent_50%)]" />
+      
+      {/* Dot grid pattern */}
+      <div className="absolute inset-0 opacity-[0.03]" style={{
+        backgroundImage: 'radial-gradient(var(--color-warm-900) 1px, transparent 1px)',
+        backgroundSize: '24px 24px'
       }} />
 
-      <div className="relative z-10 max-w-6xl mx-auto px-5 pt-28 pb-20 flex flex-col items-center text-center">
-        {/* Tag */}
-        <div ref={tagRef}>
-          <span className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-warm-700/50 text-warm-400 text-[11px] font-semibold uppercase tracking-[0.15em]">
-            <span className="w-1.5 h-1.5 rounded-full bg-gold-500 animate-pulse" />
-            NFC + QR Business Cards
-          </span>
-        </div>
-
-        {/* Headline */}
-        <h1 ref={h1Ref} className="mt-8 font-display text-[clamp(2.8rem,8vw,6rem)] font-bold leading-[1.02] tracking-tight">
-          Tap once.
-          <br />
-          <span className="text-gradient">Share everything.</span>
-        </h1>
-
-        {/* Subtext */}
-        <p ref={subRef} className="mt-6 text-warm-400 text-base sm:text-lg max-w-lg leading-relaxed">
-          Premium metal &amp; wood cards with embedded NFC.
-          One tap opens your Linktree &mdash; socials, portfolio, contact&nbsp;info, everything.
-        </p>
-
-        {/* CTAs */}
-        <div ref={ctaRef} className="mt-10 flex flex-wrap justify-center gap-4">
-          <a
-            href={SHOP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group relative px-9 py-3.5 bg-gold-500 text-warm-900 font-bold rounded-full overflow-hidden hover:shadow-xl hover:shadow-gold-500/20 hover:scale-105 active:scale-100 transition-all duration-300"
+      <div className="relative z-10 max-w-7xl mx-auto px-6 pt-28 pb-20 grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+        {/* Text Content */}
+        <div className="order-2 lg:order-1">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
           >
-            <span className="relative z-10">Shop Collection</span>
-            <div className="absolute inset-0 bg-gradient-to-r from-gold-400 to-gold-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-          </a>
-          <a
-            href="#how"
-            className="px-9 py-3.5 border border-warm-600 text-warm-300 font-semibold rounded-full hover:border-warm-400 hover:text-warm-100 hover:bg-warm-800/30 transition-all duration-300"
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-warm-900/5 border border-warm-200 text-warm-600 text-xs font-semibold uppercase tracking-widest mb-6">
+              <span className="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse" />
+              NFC + QR Technology
+            </span>
+          </motion.div>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+            className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-tight text-warm-900"
           >
-            How It Works
-          </a>
-        </div>
+            One card.
+            <br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-warm-700 via-gold-500 to-warm-700">
+              Every connection.
+            </span>
+          </motion.h1>
 
-        {/* Card visual */}
-        <div ref={cardRef} className="relative mt-16 sm:mt-24">
-          {/* Glow */}
-          <div className="absolute inset-0 blur-[100px] bg-gold-500/[0.08] scale-[2] rounded-full" />
+          <motion.p
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.45 }}
+            className="mt-6 text-lg text-warm-500 leading-relaxed max-w-lg"
+          >
+            Premium metal and wooden business cards with embedded NFC chips. 
+            Just tap to share your Linktree, portfolio, socials &mdash; everything, instantly.
+          </motion.p>
 
-          {/* Two stacked card outlines behind */}
-          <div className="absolute -inset-5 sm:-inset-7 rounded-2xl border border-warm-600/15 rotate-[-3deg]" style={{ aspectRatio: '1.586/1' }} />
-          <div className="absolute -inset-2 sm:-inset-3 rounded-2xl border border-gold-500/10 rotate-[1.5deg]" style={{ aspectRatio: '1.586/1' }} />
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.6 }}
+            className="mt-10 flex flex-wrap gap-4"
+          >
+            <a
+              href={SHOP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group relative px-8 py-4 bg-warm-900 text-warm-50 font-semibold rounded-full overflow-hidden transition-all duration-300 hover:shadow-2xl hover:shadow-warm-900/20 hover:scale-105"
+            >
+              <span className="relative z-10">Shop Collection</span>
+              <div className="absolute inset-0 bg-gradient-to-r from-gold-500 to-gold-600 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
+            </a>
+            <a
+              href="#how-it-works"
+              className="px-8 py-4 border-2 border-warm-300 text-warm-700 font-semibold rounded-full hover:border-warm-900 hover:bg-warm-900 hover:text-warm-50 transition-all duration-300"
+            >
+              See How It Works
+            </a>
+          </motion.div>
 
-          {/* Main card */}
-          <div className="relative w-[300px] sm:w-[420px] md:w-[480px] aspect-[1.586/1] rounded-xl sm:rounded-2xl overflow-hidden shadow-2xl shadow-black/50">
-            <img
-              src={HERO_IMG}
-              alt="Tappable NFC Business Card in metal and wood"
-              className="w-full h-full object-cover"
-              loading="eager"
-            />
-            <div className="absolute inset-0 card-shine" />
-            <div className="absolute inset-0 rounded-xl sm:rounded-2xl ring-1 ring-white/10" />
-          </div>
-
-          {/* NFC tap indicator */}
-          <div className="absolute -top-3 -right-3 sm:-top-5 sm:-right-5 w-14 h-14 flex items-center justify-center">
-            <div className="absolute w-10 h-10 rounded-full border border-gold-500/30 tap-ripple" />
-            <div className="absolute w-10 h-10 rounded-full border border-gold-500/20 tap-ripple-delayed" />
-            <div className="w-8 h-8 rounded-full bg-warm-900/90 backdrop-blur border border-gold-500/40 flex items-center justify-center shadow-lg">
-              <svg className="w-4 h-4 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <path d="M6 18c6 0 10-5 10-10" strokeLinecap="round"/>
-                <path d="M6 14c3.3 0 6-2.7 6-6" strokeLinecap="round"/>
-                <path d="M6 10c1.1 0 2-.9 2-2" strokeLinecap="round"/>
-              </svg>
+          {/* Social proof */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.8 }}
+            className="mt-12 flex items-center gap-6 text-warm-400 text-sm"
+          >
+            <div className="flex items-center gap-1.5">
+              <svg className="w-4 h-4 text-gold-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg className="w-4 h-4 text-gold-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg className="w-4 h-4 text-gold-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg className="w-4 h-4 text-gold-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg className="w-4 h-4 text-gold-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
             </div>
-          </div>
+            <span>Loved by professionals</span>
+            <span className="hidden sm:inline">|</span>
+            <span className="hidden sm:inline">Ships nationwide</span>
+          </motion.div>
         </div>
 
-        {/* Social proof */}
-        <div ref={proofRef} className="mt-14 sm:mt-20 flex items-center gap-2 text-warm-500 text-xs sm:text-sm">
-          <div className="flex gap-0.5">
-            {[...Array(5)].map((_, i) => (
-              <svg key={i} className="w-3.5 h-3.5 text-gold-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-            ))}
+        {/* Card Visual */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1, delay: 0.4, ease: 'easeOut' }}
+          className="order-1 lg:order-2 flex justify-center"
+        >
+          <div className="relative">
+            {/* Glow behind card */}
+            <div className="absolute inset-0 blur-[80px] bg-gradient-to-br from-gold-400/20 via-warm-300/20 to-warm-400/10 scale-150" />
+            
+            {/* Floating card */}
+            <motion.div
+              animate={{ 
+                y: [0, -15, 0],
+                rotateY: [0, 3, 0],
+                rotateX: [0, -2, 0],
+              }}
+              transition={{ 
+                duration: 6, 
+                repeat: Infinity, 
+                ease: 'easeInOut' 
+              }}
+              className="relative"
+              style={{ perspective: '1000px' }}
+            >
+              {/* Card */}
+              <div className="relative w-[320px] sm:w-[380px] aspect-[1.586/1] rounded-2xl overflow-hidden shadow-2xl shadow-warm-900/20">
+                <img 
+                  src={HERO_IMG} 
+                  alt="Tappable NFC Business Card" 
+                  className="w-full h-full object-cover"
+                />
+                {/* Shine overlay */}
+                <div className="absolute inset-0 card-shine" />
+                {/* Border glow */}
+                <div className="absolute inset-0 rounded-2xl ring-1 ring-white/20" />
+              </div>
+
+              {/* NFC tap indicator */}
+              <motion.div
+                animate={{ scale: [1, 1.2, 1], opacity: [0.6, 1, 0.6] }}
+                transition={{ duration: 2, repeat: Infinity }}
+                className="absolute -top-4 -right-4 w-16 h-16 flex items-center justify-center"
+              >
+                <div className="absolute w-12 h-12 rounded-full border-2 border-gold-400/30 animate-ping" />
+                <div className="absolute w-8 h-8 rounded-full border-2 border-gold-400/50" />
+                <svg className="relative w-5 h-5 text-gold-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <path d="M6 18c6 0 10-5 10-10" strokeLinecap="round"/>
+                  <path d="M6 14c3.3 0 6-2.7 6-6" strokeLinecap="round"/>
+                  <path d="M6 10c1.1 0 2-.9 2-2" strokeLinecap="round"/>
+                </svg>
+              </motion.div>
+            </motion.div>
           </div>
-          <span className="ml-1">Loved by professionals</span>
-          <span className="text-warm-700 mx-2">|</span>
-          <span>Ships nationwide</span>
-        </div>
+        </motion.div>
       </div>
 
-      {/* Bottom fade */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-warm-900 to-transparent z-20" />
+      {/* Scroll indicator */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.5 }}
+        className="absolute bottom-8 left-1/2 -translate-x-1/2"
+      >
+        <motion.div
+          animate={{ y: [0, 8, 0] }}
+          transition={{ duration: 1.5, repeat: Infinity }}
+          className="w-6 h-10 rounded-full border-2 border-warm-300 flex items-start justify-center p-1.5"
+        >
+          <div className="w-1.5 h-3 rounded-full bg-warm-400" />
+        </motion.div>
+      </motion.div>
     </section>
   )
 }

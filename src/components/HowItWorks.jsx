@@ -1,143 +1,119 @@
-import { useEffect, useRef } from 'react'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
-gsap.registerPlugin(ScrollTrigger)
+import { motion } from 'framer-motion'
+import { useScrollReveal } from '../hooks/useScrollReveal'
 
 const steps = [
   {
-    num: '01',
+    number: '01',
     title: 'Pick your card',
-    body: 'Brushed metal or five premium wood finishes. Each one ships with a unique Linktree URL already paired.',
+    description: 'Choose from brushed metal or five premium wood finishes. Each card arrives pre-loaded with a unique Linktree URL.',
     icon: (
-      <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+      <svg className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z" />
       </svg>
     ),
   },
   {
-    num: '02',
+    number: '02',
     title: 'Set up your Linktree',
-    body: 'Create your free page using the unique URL that comes with your card. Add your links, socials, and contact info.',
+    description: 'Create your free Linktree page using the unique URL that comes with your card. Add your links, socials, and contact info.',
     icon: (
-      <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+      <svg className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m9.86-2.054a4.5 4.5 0 00-1.242-7.244l-4.5-4.5a4.5 4.5 0 00-6.364 6.364L4.25 8.81" />
       </svg>
     ),
   },
   {
-    num: '03',
-    title: 'Tap & share',
-    body: 'Hold your card to any smartphone. Your page opens instantly. No app needed — works on every modern phone.',
+    number: '03',
+    title: 'Tap and share',
+    description: 'Hold your card to any smartphone. Your Linktree page opens instantly. No app needed, works with every modern phone.',
     icon: (
-      <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+      <svg className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M10.05 4.575a1.575 1.575 0 10-3.15 0v3.026a7.5 7.5 0 006.075 7.362l.075.013a7.5 7.5 0 006.075-7.362V4.575a1.575 1.575 0 00-3.15 0v3.026a4.35 4.35 0 01-2.925 4.1l-.075.026a4.35 4.35 0 01-2.925-4.1V4.575z" />
       </svg>
     ),
   },
 ]
 
-export default function HowItWorks() {
-  const sectionRef = useRef(null)
-  const headerRef = useRef(null)
-  const stepsRef = useRef(null)
-  const lineRef = useRef(null)
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Header
-      gsap.from(headerRef.current.children, {
-        y: 30,
-        opacity: 0,
-        stagger: 0.1,
-        duration: 0.7,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: headerRef.current,
-          start: 'top 80%',
-          once: true,
-        },
-      })
-
-      // Steps stagger
-      gsap.from(stepsRef.current.children, {
-        y: 60,
-        opacity: 0,
-        scale: 0.96,
-        stagger: 0.18,
-        duration: 0.8,
-        ease: 'power4.out',
-        scrollTrigger: {
-          trigger: stepsRef.current,
-          start: 'top 80%',
-          once: true,
-        },
-      })
-
-      // Connector line
-      if (lineRef.current) {
-        gsap.from(lineRef.current, {
-          scaleX: 0,
-          duration: 1.2,
-          ease: 'power2.inOut',
-          scrollTrigger: {
-            trigger: stepsRef.current,
-            start: 'top 70%',
-            once: true,
-          },
-        })
-      }
-    }, sectionRef)
-
-    return () => ctx.revert()
-  }, [])
+function StepCard({ step, index }) {
+  const [ref, isVisible] = useScrollReveal(0.2)
 
   return (
-    <section id="how" ref={sectionRef} className="relative py-28 sm:py-36 bg-warm-900 overflow-hidden">
-      {/* Top divider */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-20 h-px bg-gradient-to-r from-transparent via-gold-500/30 to-transparent" />
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 50 }}
+      animate={isVisible ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.6, delay: index * 0.2 }}
+      className="relative group"
+    >
+      {/* Connector line (not on last) */}
+      {index < steps.length - 1 && (
+        <div className="hidden md:block absolute top-12 left-[calc(50%+60px)] w-[calc(100%-120px)] h-[2px]">
+          <motion.div
+            initial={{ scaleX: 0 }}
+            animate={isVisible ? { scaleX: 1 } : {}}
+            transition={{ duration: 0.8, delay: 0.4 + index * 0.2 }}
+            className="h-full bg-gradient-to-r from-warm-300 to-warm-200 origin-left"
+          />
+          <div className="absolute right-0 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-warm-300" />
+        </div>
+      )}
 
-      <div className="relative z-10 max-w-5xl mx-auto px-5">
-        {/* Header */}
-        <div ref={headerRef} className="text-center mb-16 sm:mb-20">
-          <span className="text-gold-500 text-[11px] font-bold uppercase tracking-[0.2em] block">
-            Painlessly Simple
+      <div className="text-center px-4">
+        {/* Icon circle */}
+        <div className="relative inline-flex mx-auto">
+          <div className="w-24 h-24 rounded-full bg-warm-100 border-2 border-warm-200 flex items-center justify-center text-warm-700 group-hover:border-gold-400 group-hover:bg-gold-400/5 transition-all duration-500">
+            {step.icon}
+          </div>
+          <span className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-warm-900 text-warm-50 text-xs font-bold flex items-center justify-center">
+            {step.number}
           </span>
-          <h2 className="mt-4 font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-warm-50">
+        </div>
+
+        <h3 className="mt-6 font-display text-xl font-semibold text-warm-900">
+          {step.title}
+        </h3>
+        <p className="mt-3 text-warm-500 text-sm leading-relaxed max-w-xs mx-auto">
+          {step.description}
+        </p>
+      </div>
+    </motion.div>
+  )
+}
+
+export default function HowItWorks() {
+  const [ref, isVisible] = useScrollReveal()
+
+  return (
+    <section id="how-it-works" className="relative py-28 bg-white grain">
+      {/* Top border decoration */}
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-warm-300 to-transparent" />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-6">
+        {/* Section Header */}
+        <div ref={ref} className="text-center mb-20">
+          <motion.span
+            initial={{ opacity: 0, y: 20 }}
+            animate={isVisible ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.6 }}
+            className="text-gold-500 text-xs font-bold uppercase tracking-[0.2em]"
+          >
+            Painlessly Simple
+          </motion.span>
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            animate={isVisible ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="mt-4 font-display text-4xl sm:text-5xl font-bold text-warm-900"
+          >
             Ready in under 5 minutes
-          </h2>
+          </motion.h2>
         </div>
 
         {/* Steps */}
-        <div ref={stepsRef} className="grid md:grid-cols-3 gap-5 sm:gap-6">
-          {steps.map((step) => (
-            <div key={step.num} className="relative group">
-              <div className="rounded-2xl border border-warm-800/60 bg-warm-800/20 p-7 sm:p-8 hover:border-gold-500/20 hover:bg-warm-800/30 transition-all duration-500">
-                <div className="flex items-center justify-between mb-5">
-                  <div className="w-12 h-12 rounded-xl bg-warm-800 border border-warm-700/50 flex items-center justify-center text-warm-300 group-hover:border-gold-500/30 group-hover:text-gold-400 transition-all duration-500">
-                    {step.icon}
-                  </div>
-                  <span className="text-4xl font-display font-bold text-warm-800/60 group-hover:text-warm-700/50 transition-colors">
-                    {step.num}
-                  </span>
-                </div>
-                <h3 className="text-lg font-semibold text-warm-100 group-hover:text-gold-400 transition-colors duration-300">
-                  {step.title}
-                </h3>
-                <p className="mt-2.5 text-warm-500 text-sm leading-relaxed">
-                  {step.body}
-                </p>
-              </div>
-            </div>
+        <div className="grid md:grid-cols-3 gap-12">
+          {steps.map((step, i) => (
+            <StepCard key={step.number} step={step} index={i} />
           ))}
-        </div>
-
-        {/* Connector line (desktop) */}
-        <div className="hidden md:block absolute top-[56%] left-[22%] right-[22%] h-px overflow-hidden">
-          <div
-            ref={lineRef}
-            className="h-full bg-gradient-to-r from-warm-800 via-gold-500/20 to-warm-800 origin-left"
-          />
         </div>
       </div>
     </section>
